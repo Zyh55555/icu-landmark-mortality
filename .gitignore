@@ -1,0 +1,13 @@
+/.venv/
+/data/
+/derived/
+/models/
+/results/
+/output/
+/vendor/
+/analysis_config.json
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+.env

@@ -1,0 +1,91 @@
+{
+  "data_version": "MIMIC-IV 3.1",
+  "cohort_sha256": "142db9ecd2999b9c8c1e8900423db8e518126435b904200f6fd018eda0745945",
+  "numeric_predictors": [
+    "age_at_icu",
+    "heart_rate",
+    "systolic_bp",
+    "respiratory_rate",
+    "temperature",
+    "spo2",
+    "creatinine",
+    "bun",
+    "wbc",
+    "hemoglobin",
+    "sodium",
+    "potassium",
+    "glucose"
+  ],
+  "binary_predictor": "sex_male",
+  "target": "post_landmark_hospital_mortality",
+  "test_fraction": 0.2,
+  "random_seed": 5602026,
+  "development_cv": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_seed": 5602026
+  },
+  "availability": "intime <= charttime <= landmark; storetime nonmissing and <= landmark",
+  "aggregation": "median of all retained measurements per patient and feature",
+  "missingness": "Retain patients; median imputation fitted within development training folds only",
+  "models": [
+    "linear-term maximum-likelihood logistic regression",
+    "three-knot restricted cubic spline maximum-likelihood logistic regression",
+    "XGBoost binary logistic loss"
+  ],
+  "spline_knot_quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "spline_rule": "Training-only knots for every continuous predictor; linear tails; no interactions",
+  "regression_interactions": false,
+  "class_weights": null,
+  "primary_comparison": "XGBoost minus spline logistic regression AUROC",
+  "secondary_comparison": "spline minus linear-term logistic regression AUROC",
+  "xgboost_search": {
+    "max_depth": [
+      2,
+      3
+    ],
+    "learning_rate": [
+      0.03,
+      0.1
+    ],
+    "n_estimators": [
+      200,
+      500
+    ],
+    "min_child_weight": [
+      5
+    ],
+    "subsample": [
+      0.8
+    ],
+    "colsample_bytree": [
+      1.0
+    ],
+    "reg_lambda": [
+      1.0
+    ],
+    "reg_alpha": [
+      0.0
+    ]
+  },
+  "xgboost_selection": "lowest mean five-fold development validation log loss; no test early stopping",
+  "test_metrics": [
+    "AUROC",
+    "average precision (stepwise AUPRC)",
+    "Brier score",
+    "calibration-in-the-large (slope fixed to 1)",
+    "calibration slope (intercept freely fitted)"
+  ],
+  "bootstrap": {
+    "n_resamples": 2000,
+    "unit": "test patients, paired across models",
+    "interval": "percentile 95%",
+    "seed": 5602027,
+    "scope": "conditional on fitted models; no refitting"
+  },
+  "test_recalibration": false
+}
