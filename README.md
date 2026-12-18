@@ -43,6 +43,7 @@ python scripts/prepare_analysis.py
 python scripts/verify_analysis.py
 python scripts/run_experiment.py
 python scripts/verify_experiment.py
+python scripts/check_timestamp_sensitivity.py
 python scripts/prepare_manuscript_figures.py
 ```
 
@@ -51,6 +52,7 @@ python scripts/prepare_manuscript_figures.py
 | Cohort and candidate feature audit | The eligible ICU cohort and preliminary measurement summaries |
 | Analysis preparation and verification | Time-filtered predictors, the fixed development/test split and development folds, and a run-specific configuration and manifest |
 | Experiment and verification | Fitted models, held-out metrics, paired bootstrap intervals, and model interpretation figures |
+| Post hoc timestamp sensitivity analysis | Paired AUROC differences and intervals for the frozen models after excluding test patients with ambiguous death or ICU departure times, in `results/experiment/timestamp_sensitivity.csv` |
 | Manuscript figures | Presentation versions of the discrimination, calibration, and regression association figures under `output/pdf/figures/` |
 
 Inspect `results/experiment/test_performance.csv` and `results/experiment/paired_model_differences.csv` for the main results. The SHAP figure is produced by the main experiment under `results/experiment/figures/`.
